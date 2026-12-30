@@ -1,4 +1,5 @@
-# Makes the .ipa and tries the app on a simulated iPhone, at the same time.
+# Makes the .ipa and tries the app on a simulated iPhone. One Mac does both, because
+# GitHub's free Macs can take a long time to come up.
 # The .ipa isn't signed: Sideloadly signs it on the way to the phone.
 name: iPhone app
 on:
@@ -10,9 +11,9 @@ concurrency:
   group: ipa-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  ipa:
+  app:
     runs-on: macos-26
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - name: Make the .ipa
@@ -23,11 +24,6 @@ jobs:
           cd /tmp/ipa && zip -qry "C2-$V.ipa" Payload && rm -r Payload && ls -l
       - uses: actions/upload-artifact@v4
         with: { name: ipa, path: /tmp/ipa/*.ipa, retention-days: 30 }
-  test:
-    runs-on: macos-26
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@v4
       - name: Try it on a simulated iPhone
         run: |
           nohup node test/pretend.mjs > /tmp/pretend.log 2>&1 &
