@@ -77,6 +77,8 @@ struct Away: View {
             Button("Connect to a different laptop") { forgetting = true }.buttonStyle(.plain).small().foregroundStyle(Color.quiet).frame(minHeight: 44)
         }
         .multilineTextAlignment(.center).padding(24)
+        // The keyboard would stay up from the page underneath and squash this
+        .onAppear { UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil) }
         .confirmationDialog("Disconnect from this laptop?", isPresented: $forgetting, titleVisibility: .visible) {
             Button("Disconnect", role: .destructive) { laptop.forget() }
         } message: { Text("You'll need to scan the code on your laptop again.") }

@@ -31,7 +31,7 @@ final class C2Tests: XCTestCase {
         shot("4-keyboard")
         // The laptop goes to sleep and wakes up, and the words are still there
         _ = try await URLSession.shared.data(from: URL(string: "http://127.0.0.1:8022/away")!)
-        see("Can't reach your laptop"); shot("5-away")
+        see("Can't reach your laptop"); XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5)); shot("5-away")
         XCTAssertTrue(app.staticTexts["Can't reach your laptop"].waitForNonExistence(timeout: 40))
         see("Pretend laptop"); shot("6-back")
         XCTAssertEqual(box.value as? String, "Half a thought")
