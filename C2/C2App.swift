@@ -1,3 +1,4 @@
+import QuickLook
 import SwiftUI
 
 @main struct C2App: App {
