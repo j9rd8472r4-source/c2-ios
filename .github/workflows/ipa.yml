@@ -1,0 +1,42 @@
+# Makes the .ipa and tries the app on a simulated iPhone, at the same time.
+# The .ipa isn't signed: Sideloadly signs it on the way to the phone.
+name: iPhone app
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ipa-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  ipa:
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make the .ipa
+        run: |
+          xcodebuild -project C2.xcodeproj -scheme C2 -configuration Release -destination generic/platform=iOS -derivedDataPath /tmp/release CODE_SIGNING_ALLOWED=NO -quiet build
+          V=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' /tmp/release/Build/Products/Release-iphoneos/C2.app/Info.plist)
+          mkdir -p /tmp/ipa/Payload && cp -R /tmp/release/Build/Products/Release-iphoneos/C2.app /tmp/ipa/Payload/
+          cd /tmp/ipa && zip -qry "C2-$V.ipa" Payload && rm -r Payload && ls -l
+      - uses: actions/upload-artifact@v4
+        with: { name: ipa, path: /tmp/ipa/*.ipa, retention-days: 30 }
+  test:
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Try it on a simulated iPhone
+        run: |
+          nohup node test/pretend.mjs > /tmp/pretend.log 2>&1 &
+          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print([d['udid'] for r,l in sorted(json.load(sys.stdin)['devices'].items()) if 'iOS' in r for d in l if d['name'].startswith('iPhone')][-1])")
+          xcodebuild -project C2.xcodeproj -scheme C2 -destination "id=$ID" -derivedDataPath /tmp/debug -resultBundlePath /tmp/result.xcresult test 2>&1 | tee /tmp/test.log | grep -E "error:|failed|passed|Can't see|BUILD|TEST" || true
+          grep -q "TEST SUCCEEDED" /tmp/test.log
+      - name: Pictures of the test
+        if: always()
+        run: xcrun xcresulttool export attachments --path /tmp/result.xcresult --output-path /tmp/pictures || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: pictures, path: /tmp/pictures, retention-days: 7, if-no-files-found: ignore }

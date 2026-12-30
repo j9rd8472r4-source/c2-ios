@@ -1,0 +1,99 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 77;
+	objects = {
+		C20000000000000000000001 = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 2600; TargetAttributes = {C2000000000000000000000B = {TestTargetID = C2000000000000000000000A; }; }; }; buildConfigurationList = C20000000000000000000028; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base); mainGroup = C20000000000000000000002; productRefGroup = C20000000000000000000003; projectDirPath = ""; projectRoot = ""; targets = (C2000000000000000000000A, C2000000000000000000000B); };
+		C20000000000000000000002 = {isa = PBXGroup; children = (C20000000000000000000004, C20000000000000000000005, C20000000000000000000003); sourceTree = "<group>"; };
+		C20000000000000000000003 = {isa = PBXGroup; children = (C20000000000000000000006, C20000000000000000000007); name = Products; sourceTree = "<group>"; };
+		C20000000000000000000004 = {isa = PBXFileSystemSynchronizedRootGroup; path = C2; sourceTree = "<group>"; };
+		C20000000000000000000005 = {isa = PBXFileSystemSynchronizedRootGroup; path = C2Tests; sourceTree = "<group>"; };
+		C20000000000000000000006 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = C2.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C20000000000000000000007 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = C2Tests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C2000000000000000000000A = {isa = PBXNativeTarget; buildConfigurationList = C20000000000000000000029; buildPhases = (C20000000000000000000014, C20000000000000000000015, C20000000000000000000016); buildRules = (); dependencies = (); fileSystemSynchronizedGroups = (C20000000000000000000004); name = C2; productName = C2; productReference = C20000000000000000000006; productType = "com.apple.product-type.application"; };
+		C2000000000000000000000B = {isa = PBXNativeTarget; buildConfigurationList = C2000000000000000000002A; buildPhases = (C2000000000000000000001E, C2000000000000000000001F, C20000000000000000000020); buildRules = (); dependencies = (C2000000000000000000000C); fileSystemSynchronizedGroups = (C20000000000000000000005); name = C2Tests; productName = C2Tests; productReference = C20000000000000000000007; productType = "com.apple.product-type.bundle.ui-testing"; };
+		C2000000000000000000000C = {isa = PBXTargetDependency; target = C2000000000000000000000A; targetProxy = C2000000000000000000000D; };
+		C2000000000000000000000D = {isa = PBXContainerItemProxy; containerPortal = C20000000000000000000001; proxyType = 1; remoteGlobalIDString = C2000000000000000000000A; remoteInfo = C2; };
+		C20000000000000000000014 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		C20000000000000000000015 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		C20000000000000000000016 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		C2000000000000000000001E = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		C2000000000000000000001F = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		C20000000000000000000020 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		C20000000000000000000032 = {isa = XCBuildConfiguration; name = Debug; buildSettings = {
+			SDKROOT = "iphoneos";
+			IPHONEOS_DEPLOYMENT_TARGET = "17.5";
+			SWIFT_VERSION = "5.0";
+			TARGETED_DEVICE_FAMILY = "1";
+			MARKETING_VERSION = "0.1.0";
+			CURRENT_PROJECT_VERSION = "1";
+			CODE_SIGN_STYLE = "Automatic";
+			CODE_SIGN_IDENTITY = "-";
+			GENERATE_INFOPLIST_FILE = "YES";
+			ENABLE_USER_SCRIPT_SANDBOXING = "YES";
+			ALWAYS_SEARCH_USER_PATHS = "NO";
+			CLANG_ENABLE_MODULES = "YES";
+			ONLY_ACTIVE_ARCH = "YES";
+			SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			ENABLE_TESTABILITY = "YES";
+			DEBUG_INFORMATION_FORMAT = "dwarf";
+		}; };
+		C20000000000000000000033 = {isa = XCBuildConfiguration; name = Release; buildSettings = {
+			SDKROOT = "iphoneos";
+			IPHONEOS_DEPLOYMENT_TARGET = "17.5";
+			SWIFT_VERSION = "5.0";
+			TARGETED_DEVICE_FAMILY = "1";
+			MARKETING_VERSION = "0.1.0";
+			CURRENT_PROJECT_VERSION = "1";
+			CODE_SIGN_STYLE = "Automatic";
+			CODE_SIGN_IDENTITY = "-";
+			GENERATE_INFOPLIST_FILE = "YES";
+			ENABLE_USER_SCRIPT_SANDBOXING = "YES";
+			ALWAYS_SEARCH_USER_PATHS = "NO";
+			CLANG_ENABLE_MODULES = "YES";
+			SWIFT_COMPILATION_MODE = "wholemodule";
+			DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+		}; };
+		C20000000000000000000034 = {isa = XCBuildConfiguration; name = Debug; buildSettings = {
+			PRODUCT_BUNDLE_IDENTIFIER = "local.c2.phone";
+			PRODUCT_NAME = "C2";
+			INFOPLIST_FILE = "Info.plist";
+			ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon";
+			INFOPLIST_KEY_CFBundleDisplayName = "C2";
+			INFOPLIST_KEY_UILaunchScreen_Generation = "YES";
+			INFOPLIST_KEY_UIApplicationSceneManifest_Generation = "YES";
+			INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait";
+			INFOPLIST_KEY_NSCameraUsageDescription = "To scan the code on your laptop, and to take photos you add to a message.";
+			INFOPLIST_KEY_NSMicrophoneUsageDescription = "For sound in videos you add to a message.";
+			LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+		}; };
+		C20000000000000000000035 = {isa = XCBuildConfiguration; name = Release; buildSettings = {
+			PRODUCT_BUNDLE_IDENTIFIER = "local.c2.phone";
+			PRODUCT_NAME = "C2";
+			INFOPLIST_FILE = "Info.plist";
+			ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon";
+			INFOPLIST_KEY_CFBundleDisplayName = "C2";
+			INFOPLIST_KEY_UILaunchScreen_Generation = "YES";
+			INFOPLIST_KEY_UIApplicationSceneManifest_Generation = "YES";
+			INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait";
+			INFOPLIST_KEY_NSCameraUsageDescription = "To scan the code on your laptop, and to take photos you add to a message.";
+			INFOPLIST_KEY_NSMicrophoneUsageDescription = "For sound in videos you add to a message.";
+			LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+		}; };
+		C20000000000000000000036 = {isa = XCBuildConfiguration; name = Debug; buildSettings = {
+			PRODUCT_BUNDLE_IDENTIFIER = "local.c2.phone.tests";
+			PRODUCT_NAME = "C2Tests";
+			TEST_TARGET_NAME = "C2";
+		}; };
+		C20000000000000000000037 = {isa = XCBuildConfiguration; name = Release; buildSettings = {
+			PRODUCT_BUNDLE_IDENTIFIER = "local.c2.phone.tests";
+			PRODUCT_NAME = "C2Tests";
+			TEST_TARGET_NAME = "C2";
+		}; };
+		C20000000000000000000028 = {isa = XCConfigurationList; buildConfigurations = (C20000000000000000000032, C20000000000000000000033); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		C20000000000000000000029 = {isa = XCConfigurationList; buildConfigurations = (C20000000000000000000034, C20000000000000000000035); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		C2000000000000000000002A = {isa = XCConfigurationList; buildConfigurations = (C20000000000000000000036, C20000000000000000000037); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+	};
+	rootObject = C20000000000000000000001;
+}
