@@ -36,7 +36,10 @@ jobs:
           grep -q "TEST SUCCEEDED" /tmp/test.log
       - name: Pictures of the test
         if: always()
-        run: xcrun xcresulttool export attachments --path /tmp/result.xcresult --output-path /tmp/pictures || true
+        run: |
+          xcrun xcresulttool export attachments --path /tmp/result.xcresult --output-path /tmp/pictures || true
+          # Small copies in the log too, so they can be looked at without downloading
+          cd /tmp/pictures && for f in *.png *.jpg *.jpeg *.heic; do [ -f "$f" ] || continue; sips -s format jpeg -s formatOptions 45 -Z 800 "$f" --out /tmp/small.jpg >/dev/null && echo "PICTURE $f $(base64 -i /tmp/small.jpg | tr -d '\n')"; done; cat manifest.json || true
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: pictures, path: /tmp/pictures, retention-days: 7, if-no-files-found: ignore }

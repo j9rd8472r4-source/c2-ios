@@ -14,7 +14,7 @@ final class C2Tests: XCTestCase {
         XCTAssertTrue(yes.waitForExistence(timeout: 15))
         yes.tap()
     }
-    func testEverything() async throws {
+    @MainActor func testEverything() async throws {
         continueAfterFailure = false
         app.launch()
         see("Connect to your laptop"); shot("1-pair")
